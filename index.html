@@ -208,6 +208,18 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{border-color:var
 #toast.show{pointer-events:auto;touch-action:none}
 #dlg,#mdlg{overscroll-behavior:contain}
 html:not(.desk) #mdlg .mp::before{content:"";flex:none;width:36px;height:4px;border-radius:2px;background:var(--mut);opacity:.45;margin:0 auto}
+.top3{grid-template-columns:1fr auto}.top3>span:first-child{display:none}.top3 .logo{justify-self:start;text-align:left;margin-left:6px}
+.blank{color:var(--ink);background:var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--rim),0 10px 30px var(--shade)}
+#setup,#linkIn{gap:12px;max-width:360px}
+#setup .logo.big,#linkIn .logo.big{font-size:40px;font-weight:600}
+#setup>p{margin:0 auto 14px;max-width:270px;line-height:1.55}
+#setup .avpick{color:var(--mut);font-weight:500;font-size:13px;gap:10px;margin-bottom:10px}
+#setup [data-avp]{position:relative;display:grid}
+#setup [data-avp]::after{content:'+';position:absolute;right:0;bottom:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);border:3px solid var(--bg);display:grid;place-items:center;font-size:18px;line-height:1}
+#nameIn{height:50px;border-radius:99px;text-align:center;margin:0}
+#nameGo{height:50px}
+#setup .btns{flex-direction:column;align-items:center;gap:0;margin-top:8px!important}
+#setup .btns .ghost{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--mut);font-size:13px;font-weight:500;padding:9px}
 </style>
 </head>
 <body>
@@ -560,6 +572,7 @@ const ICON={
 const ic=(n,s=24,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const av=(id,name,b,sz=44)=>b?`<img class="av" src="data:image/jpeg;base64,${b}" style="width:${sz}px;height:${sz}px" alt="">`
+  :!name||name==='?'?`<span class="av blank" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 24 24" width="${Math.round(sz*.5)}" height="${Math.round(sz*.5)}" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.700 2 7.5 6"/></svg></span>`
   :`<span class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px;background:hsl(0 0% ${30+hue(id)%25}%)">${esc((name||'?').trim()[0]?.toUpperCase()||'?')}</span>`;
 const ring=(inner,on)=>`<span class="ring ${on?'on':''}"><span class="in">${inner}</span></span>`;
 const ago=t=>{if(!t)return '';const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.floor(s/60)+'m ago':s<86400?Math.floor(s/3600)+'h ago':s<604800?Math.floor(s/86400)+'d ago':new Date(t).toLocaleDateString()};
