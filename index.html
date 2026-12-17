@@ -694,7 +694,7 @@ const tile=i=>`<button class="tile" data-act="item" data-id="${i.id}" aria-label
 const doneSorted=()=>items.filter(i=>i.done).sort((a,b)=>(b.dt||0)-(a.dt||0));
 pages.me=()=>{
   const dn=doneSorted(),td=items.filter(i=>!i.done),list=meTab==='done'?dn:td;
-  $('#page').innerHTML=`<div class="scroll"><div class="phead">${av('me',me.name,prof.av,86)}<div class="stats"><div><b>${dn.length}</b><span>Done</span></div><div><b>${td.length}</b><span>To do</span></div><div><b>${Object.keys(friends).length}</b><span>Friends</span></div></div></div>
+  $('#page').innerHTML=`<div class="scroll"><div class="phead">${av('me',me.name,prof.av,86)}<div class="stats"><div><b>${dn.length}</b><span>Completed</span></div><div><b>${td.length}</b><span>Bucket List</span></div><div><b>${Object.keys(friends).length}</b><span>Friends</span></div></div></div>
   <div class="bio"><b>${esc(me.name)}</b><div class="${prof.bio?'':'mut'}">${esc(prof.bio||'Tell people what is on your bucket list.')}</div></div>
   <div class="two"><button class="ghost" data-act="editprof">Edit profile</button><button class="ghost" data-act="invite">Share profile</button></div>
   <div class="ptabs"><button class="${meTab==='done'?'on':''}" data-act="metab" data-id="done" aria-label="Done">${ic('grid',24)}</button><button class="${meTab==='todo'?'on':''}" data-act="metab" data-id="todo" aria-label="To do">${ic('list',24)}</button></div>
@@ -741,7 +741,7 @@ function friendSheet(id){
   const c=F[id],f=friends[id];if(!c||!f)return;sheetFriend=id;
   const dn=c.items.filter(i=>i.done).sort((a,b)=>(b.dt||0)-(a.dt||0)),td=c.items.filter(i=>!i.done),miss=missing(id);
   const fi=i=>{const lk=liked[id+':'+i.id];return `<div class="fi"><div class="grow"><b>${i.done?'✓ ':''}${esc(i.title)}</b>${meta(i)}${i.note?`<span class="mut">${esc(i.note)}</span>`:''}${i.pids.length?`<div class="ph">${i.pids.map(p=>have.has(id+':'+p)?`<img data-k="fphotos|${id}:${p}" alt="">`:'<span class="add">photo</span>').join('')}</div>`:''}</div><div class="r"><button class="ib" data-act="copyitem" data-id="${id}" data-item="${i.id}" aria-label="Add to my list">${ic('plus',20)}</button>${i.done?`<button class="hb ${lk?'on':''}" data-act="cheer" data-id="${id}" data-item="${i.id}" aria-label="Cheer">${ic('heart',22,lk?'currentColor':'none')}<span>${i.ch||0}</span></button>`:''}</div></div>`};
-  modal(`<div class="sh"><div class="phead">${ring(av(id,f.name,c.av,72),isOn(id))}<div class="stats"><div><b>${dn.length}</b><span>Done</span></div><div><b>${td.length}</b><span>To do</span></div></div></div>
+  modal(`<div class="sh"><div class="phead">${ring(av(id,f.name,c.av,72),isOn(id))}<div class="stats"><div><b>${dn.length}</b><span>Completed</span></div><div><b>${td.length}</b><span>Bucket List</span></div></div></div>
   <div class="bio"><b>${esc(f.name)}</b><div>${esc(c.bio||'')}</div><span class="mut sm">${isOn(id)?'Online now':'Saved '+ago(c.at)}</span></div>
   ${miss.length?`<button class="pri wide" data-act="photos" data-id="${id}" ${isOn(id)?'':'disabled'}>Load ${miss.length} photo${miss.length>1?'s':''}</button>`:''}
   ${dn.length?'<div class="sec">DONE</div>'+dn.map(fi).join(''):''}${td.length?'<div class="sec">TO DO</div>'+td.map(fi).join(''):''}
