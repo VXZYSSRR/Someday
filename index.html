@@ -205,6 +205,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{border-color:var
 .desk #dlgBody{padding-top:22px}
 .desk #mdlg{max-width:760px}
 @media(max-width:700px){.desk #app{grid-template-columns:84px minmax(0,1fr)}.desk #tabs button::after,.desk #tabs::before{display:none}.desk #tabs{padding-top:10px}.desk #tabs button{justify-content:center;padding:0}}
+#toast.show{pointer-events:auto;touch-action:none}
+#dlg,#mdlg{overscroll-behavior:contain}
+html:not(.desk) #mdlg .mp::before{content:"";flex:none;width:36px;height:4px;border-radius:2px;background:var(--mut);opacity:.45;margin:0 auto}
 </style>
 </head>
 <body>
@@ -441,18 +444,42 @@ function askAdd(v){
   if(!confirm('Add '+name+' as a friend? You will both see each other\'s lists once they approve.'))return;
   friends[id]={name,added:Date.now()};store.set('friends',friends);watch(id);renderSocial();   // their presence arrives and triggers the request
 }
+/* 5-character codes: while the sheet is open, a PeerJS id named after the code hands out the full link */
+const CODE_ID='bucketappdemo1-code-',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+let codePeer=null;
+function stopCode(){try{codePeer?.destroy()}catch(e){}codePeer=null}
+function shareCode(text,once){
+  stopCode();const el=$('#code5');if(!el)return;
+  if(typeof Peer==='undefined'){el.textContent='Code unavailable';return}
+  const code=[...crypto.getRandomValues(new Uint8Array(5))].map(n=>ABC[n%32]).join('');
+  const p=codePeer=new Peer(CODE_ID+code);let used=false;
+  p.on('open',()=>{el.textContent=code});
+  p.on('connection',c=>{if(once&&used)return c.close();used=true;c.on('open',()=>c.send(text))});
+  p.on('error',e=>{if(e.type==='unavailable-id')shareCode(text,once);else el.textContent='Code unavailable'});
+}
+function useCode(code){
+  if(typeof Peer==='undefined')return toast('Codes are not available right now.');
+  toast('Looking up '+code+'…');
+  const p=new Peer();let done=false;
+  const end=m=>{if(done)return;done=true;try{p.destroy()}catch(e){}if(m)toast(m)};
+  p.on('open',()=>{const c=p.connect(CODE_ID+code,{reliable:true});c.on('data',d=>{end();if(String(d).includes('#'))handleCode(String(d))})});
+  p.on('error',()=>end('Code not found. Keep it open on the other device.'));
+  setTimeout(()=>end('Code not found. Keep it open on the other device.'),12000);
+}
+const codeBox='<p class="mut" style="margin:6px 0 0">Or enter this code</p><div id="code5" style="font-size:30px;font-weight:700;letter-spacing:.22em;text-align:center;user-select:all">…</div>';
 function handleCode(t){
-  t=t.trim();const i=t.indexOf('#');const h=new URLSearchParams(i<0?t:t.slice(i+1));
+  t=t.trim();if(/^[a-z0-9]{5}$/i.test(t))return useCode(t.toUpperCase());const i=t.indexOf('#');const h=new URLSearchParams(i<0?t:t.slice(i+1));
   if(h.get('add'))return askAdd(h.get('add'));
   if(h.get('link')){if(confirm('Replace this device\'s data with the list from your other device?')){modal('<h2>Linking</h2><p id="lst" class="mut">Connecting…</p>');receiveLink(h.get('link'),s=>{const e=$('#lst');if(e)e.textContent=s})}return}
-  toast('That is not a Bucket List code.');
+  toast('That is not a Someday. code.');
 }
 let scanStream,scanRaf;
 function stopScan(){cancelAnimationFrame(scanRaf);scanStream?.getTracks().forEach(t=>t.stop());scanStream=null}
 async function scan(){
   if(typeof jsQR==='undefined')return toast('The scanner did not load. Paste the link instead.');
-  modal('<h2>Scan a code</h2><video id="vid" playsinline muted style="width:100%;border-radius:8px"></video><p class="mut" id="scst">Point the camera at the code.</p>');
-  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch(e){$('#scst').textContent='Camera not available. Paste the link instead.';return}
+  modal('<h2>Scan a code</h2><video id="vid" playsinline muted style="width:100%;border-radius:8px"></video><p class="mut" id="scst">Point the camera at the QR code, or type the code.</p><input id="scanIn" type="text" placeholder="5-character code or link" autocomplete="off"><button class="pri wide" id="scanGo">Continue</button>');
+  $('#scanGo').onclick=()=>{const v=$('#scanIn').value.trim();if(!v)return;stopScan();dlg.close();handleCode(v)};
+  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch(e){$('#scst').textContent='Camera not available. Type the code or paste the link.';return}
   const v=$('#vid');v.srcObject=scanStream;await v.play();
   const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
   const tick=()=>{
@@ -483,7 +510,8 @@ function startLink(){
   const tok=hex(crypto.getRandomValues(new Uint8Array(6))),url=base()+'#link='+tok;
   const p=new Peer('bucketappdemo1-link-'+tok);let used=false;
   const kill=()=>{try{p.destroy()}catch(e){}};
-  modal(`<h2>Link another device</h2><p class="mut">On the new device, scan this code or open the link. It works once and expires in 5 minutes.</p><div class="qr">${qrSvg(url)}</div><input type="text" readonly value="${esc(url)}" aria-label="Link"><p id="lnkst" class="mut">Waiting for the other device…</p>`);
+  modal(`<h2>Link another device</h2><p class="mut">On the new device, scan this code or open the link. It works once and expires in 5 minutes.</p><div class="qr">${qrSvg(url)}</div>${codeBox}<input type="text" readonly value="${esc(url)}" aria-label="Link"><p id="lnkst" class="mut">Waiting for the other device…</p>`);
+  shareCode(url,true);
   dlg.addEventListener('close',kill,{once:true});setTimeout(kill,300000);
   p.on('connection',c=>{
     if(used){c.close();return}used=true;
@@ -554,7 +582,7 @@ const tone=id=>TONES[hue(id)%TONES.length];
 const cropAv=f=>new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',.7).split(',')[1])};img.onerror=rej;img.src=URL.createObjectURL(f)});
 const applyTheme=()=>{document.documentElement.dataset.theme=store.get('theme','auto')};
 const dlg=$('#dlg');
-dlg.addEventListener('close',()=>{stopScan();sheetFriend=null;tmpAv=null;killMini()});
+dlg.addEventListener('close',()=>{stopCode();stopScan();sheetFriend=null;tmpAv=null;killMini()});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 function modal(h){$('#dlgBody').innerHTML=h;if(!dlg.open)dlg.showModal();hydrate($('#dlgBody'))}
 function setStatus(){if(!$('#app').hidden)renderTop()}
@@ -707,9 +735,10 @@ function friendSheet(id){
   <button class="ghost wide danger" data-act="forget" data-id="${id}">Remove friend</button></div>`);
 }
 function inviteSheet(){
-  modal(`<div class="sh c"><h3>Add friends</h3><p class="mut">A friend scans this to add you. It only holds your name and ID.</p><div class="qr">${qrSvg(myLink())}</div>
+  modal(`<div class="sh c"><h3>Add friends</h3><p class="mut">A friend scans this to add you. It only holds your name and ID.</p><div class="qr">${qrSvg(myLink())}</div>${codeBox}
   <div class="btns" style="justify-content:center"><button class="pri" data-act="share">Share link</button><button class="ghost" data-act="copy">Copy</button><button class="ghost" data-act="scan">Scan a code</button></div>
-  <input id="codeIn" type="text" placeholder="Paste a friend's link" autocomplete="off"><button class="ghost wide" data-act="addcode">Add from link</button></div>`);
+  <input id="codeIn" type="text" placeholder="Friend's code or link" autocomplete="off"><button class="ghost wide" data-act="addcode">Add friend</button></div>`);
+  shareCode(myLink());
 }
 function settingsSheet(){
   const th=store.get('theme','auto');
@@ -1022,6 +1051,37 @@ async function boot(){
   $('#nameGo').onclick=()=>{const n=$('#nameIn').value.trim();if(!n)return;me.name=n;store.set('name',n);if(tmpAv){prof.av=tmpAv;store.set('prof',prof);tmpAv=null}go()};
 }
 boot();
+
+/* ---------- phones: swipe down to dismiss pop-ups ---------- */
+function swipeAway(el,close){
+  let y0=0,x0=0,dy=0,t0=0,on=false,drag=false;
+  const reset=()=>{el.style.transition=el.style.transform='';on=drag=false};
+  el.addEventListener('touchstart',e=>{
+    on=false;if(document.documentElement.classList.contains('desk')||e.touches.length!==1)return;
+    if(e.target.closest('#mpMap,input,textarea,select'))return;
+    for(let n=e.target;n&&n!==el;n=n.parentElement)if(n.scrollTop>0)return;   // let scrolled content scroll back first
+    on=true;drag=false;dy=0;y0=e.touches[0].clientY;x0=e.touches[0].clientX;t0=e.timeStamp;
+  },{passive:true});
+  el.addEventListener('touchmove',e=>{
+    if(!on)return;dy=e.touches[0].clientY-y0;const dx=Math.abs(e.touches[0].clientX-x0);
+    if(!drag){if(Math.abs(dy)<8&&dx<8)return;if(dy<=0||dx>dy){on=false;return}drag=true;el.style.transition='none'}
+    e.preventDefault();el.style.transform=`translateY(${Math.max(0,dy)}px)`;
+  },{passive:false});
+  el.addEventListener('touchend',e=>{
+    if(!drag){on=false;return}
+    const go=dy>110||(dy>40&&dy/(e.timeStamp-t0)>.5);
+    el.style.transition='transform .2s';
+    if(!go){el.style.transform='';on=drag=false;return}
+    el.style.transform='translateY(100%)';setTimeout(()=>{close();reset()},200);
+  });
+  el.addEventListener('touchcancel',reset);
+}
+swipeAway(document.getElementById('dlg'),()=>document.getElementById('dlg').close());
+swipeAway(document.getElementById('mdlg'),()=>document.getElementById('mdlg').close());
+(()=>{const t=document.getElementById('toast');let y=null;
+  t.addEventListener('touchstart',e=>{y=e.touches[0].clientY},{passive:true});
+  t.addEventListener('touchmove',e=>{e.preventDefault();if(y!==null&&e.touches[0].clientY-y>20){t.classList.remove('show');y=null}},{passive:false});
+})();
 </script>
 </body>
 </html>
