@@ -211,7 +211,7 @@ html:not(.desk) #mdlg .mp::before{content:"";flex:none;width:36px;height:4px;bor
 .top3{grid-template-columns:1fr auto}.top3>span:first-child{display:none}.top3 .logo{justify-self:start;text-align:left;margin-left:6px}
 .blank{color:var(--ink);background:var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--rim),0 10px 30px var(--shade)}
 #setup,#linkIn{gap:12px;max-width:360px}
-#setup .logo.big,#linkIn .logo.big{font-size:40px;font-weight:600}
+#setup .logo.big,#linkIn .logo.big{font-size:40px;font-weight:700;letter-spacing:-.045em}
 #setup>p{margin:0 auto 14px;max-width:270px;line-height:1.55}
 #setup .avpick{color:var(--mut);font-weight:500;font-size:13px;gap:10px;margin-bottom:10px}
 #setup [data-avp]{position:relative;display:grid}
@@ -220,11 +220,15 @@ html:not(.desk) #mdlg .mp::before{content:"";flex:none;width:36px;height:4px;bor
 #nameGo{height:50px}
 #setup .btns{flex-direction:column;align-items:center;gap:0;margin-top:8px!important}
 #setup .btns .ghost{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--mut);font-size:13px;font-weight:500;padding:9px}
+.logo,#setup .logo.big,#linkIn .logo.big,.desk #tabs::before{font-family:Fredoka,'Arial Rounded MT Bold',ui-rounded,system-ui,sans-serif;font-weight:700;letter-spacing:0}
+.logo svg{height:28px;width:auto}
+#setup .logo.big svg,#linkIn .logo.big svg{height:50px;margin:0 auto}
+.desk #tabs::before{content:'';width:132px;height:30px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%2016%20848%20184%22%20role%3D%22img%22%20aria-label%3D%22Someday.%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M77%2056C65%2034%2019%2036%2019%2062C19%2088%2081%2084%2081%20110C81%20141%2029%20143%2019%20118M122%2099a37%2037%200%201%200%2074%200a37%2037%200%201%200-74%200M237%20136V62M237%2087C237%2054%20286%2054%20286%2087V136M286%2087C286%2054%20335%2054%20335%2087V136M450%20100C450%2078%20434%2062%20413%2062C392%2062%20376%2078%20376%2099C376%20120%20392%20136%20413%20136C426%20136%20436%20132%20444%20125M491%2099a37%2037%200%201%200%2074%200a37%2037%200%201%200-74%200M565%2036V136M606%2099a37%2037%200%201%200%2074%200a37%2037%200%201%200-74%200M680%2062V136M721%2062V92C721%20126%20787%20126%20787%2092M787%2062V140C787%20176%20749%20182%20729%20168%22%20stroke-width%3D%2234%22%2F%3E%3Cpath%20d%3D%22M376%20101H450%22%20stroke-width%3D%2220%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22828%22%20cy%3D%22135%22%20r%3D%2218%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E') left/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%2016%20848%20184%22%20role%3D%22img%22%20aria-label%3D%22Someday.%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M77%2056C65%2034%2019%2036%2019%2062C19%2088%2081%2084%2081%20110C81%20141%2029%20143%2019%20118M122%2099a37%2037%200%201%200%2074%200a37%2037%200%201%200-74%200M237%20136V62M237%2087C237%2054%20286%2054%20286%2087V136M286%2087C286%2054%20335%2054%20335%2087V136M450%20100C450%2078%20434%2062%20413%2062C392%2062%20376%2078%20376%2099C376%20120%20392%20136%20413%20136C426%20136%20436%20132%20444%20125M491%2099a37%2037%200%201%200%2074%200a37%2037%200%201%200-74%200M565%2036V136M606%2099a37%2037%200%201%200%2074%200a37%2037%200%201%200-74%200M680%2062V136M721%2062V92C721%20126%20787%20126%20787%2092M787%2062V140C787%20176%20749%20182%20729%20168%22%20stroke-width%3D%2234%22%2F%3E%3Cpath%20d%3D%22M376%20101H450%22%20stroke-width%3D%2220%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22828%22%20cy%3D%22135%22%20r%3D%2218%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E') left/contain no-repeat}
 </style>
 </head>
 <body>
 <div id="setup" class="screen" hidden>
-  <div class="logo big">Someday.</div>
+  <div class="logo big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 16 848 184" role="img" aria-label="Someday."><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M77 56C65 34 19 36 19 62C19 88 81 84 81 110C81 141 29 143 19 118M122 99a37 37 0 1 0 74 0a37 37 0 1 0-74 0M237 136V62M237 87C237 54 286 54 286 87V136M286 87C286 54 335 54 335 87V136M450 100C450 78 434 62 413 62C392 62 376 78 376 99C376 120 392 136 413 136C426 136 436 132 444 125M491 99a37 37 0 1 0 74 0a37 37 0 1 0-74 0M565 36V136M606 99a37 37 0 1 0 74 0a37 37 0 1 0-74 0M680 62V136M721 62V92C721 126 787 126 787 92M787 62V140C787 176 749 182 729 168" stroke-width="34"/><path d="M376 101H450" stroke-width="20"/></g><circle cx="828" cy="135" r="18" fill="currentColor"/></svg></div>
   <p class="mut">Your bucket list, shared with friends. Your account lives on this device, with no signup.</p>
   <label class="avpick"><span data-avp="96"></span><span>Add a profile photo</span><input type="file" id="setFile" accept="image/*" hidden></label>
   <input id="nameIn" type="text" maxlength="24" placeholder="Your name" aria-label="Your name" autocomplete="off">
@@ -232,7 +236,7 @@ html:not(.desk) #mdlg .mp::before{content:"";flex:none;width:36px;height:4px;bor
   <div class="btns" style="justify-content:center;margin:0"><button class="ghost" data-act="scan">I already have an account</button><label class="ghost">Restore a backup<input type="file" id="imp2" accept="application/json" hidden></label></div>
 </div>
 <div id="linkIn" class="screen" hidden>
-  <div class="logo big">Someday.</div>
+  <div class="logo big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 16 848 184" role="img" aria-label="Someday."><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M77 56C65 34 19 36 19 62C19 88 81 84 81 110C81 141 29 143 19 118M122 99a37 37 0 1 0 74 0a37 37 0 1 0-74 0M237 136V62M237 87C237 54 286 54 286 87V136M286 87C286 54 335 54 335 87V136M450 100C450 78 434 62 413 62C392 62 376 78 376 99C376 120 392 136 413 136C426 136 436 132 444 125M491 99a37 37 0 1 0 74 0a37 37 0 1 0-74 0M565 36V136M606 99a37 37 0 1 0 74 0a37 37 0 1 0-74 0M680 62V136M721 62V92C721 126 787 126 787 92M787 62V140C787 176 749 182 729 168" stroke-width="34"/><path d="M376 101H450" stroke-width="20"/></g><circle cx="828" cy="135" r="18" fill="currentColor"/></svg></div>
   <p class="mut">This replaces everything on this device with the account and list from your other device. Keep its code open there. If you use the Home Screen app, open that app and choose "I already have an account" instead of using this page.</p>
   <button class="pri" id="linkGo">Link to my other device</button>
   <p id="linkSt" class="mut"></p>
@@ -483,7 +487,7 @@ function handleCode(t){
   t=t.trim();if(/^[a-z0-9]{5}$/i.test(t))return useCode(t.toUpperCase());const i=t.indexOf('#');const h=new URLSearchParams(i<0?t:t.slice(i+1));
   if(h.get('add'))return askAdd(h.get('add'));
   if(h.get('link')){if(confirm('Replace this device\'s data with the list from your other device?')){modal('<h2>Linking</h2><p id="lst" class="mut">Connecting…</p>');receiveLink(h.get('link'),s=>{const e=$('#lst');if(e)e.textContent=s})}return}
-  toast('That is not a Someday. code.');
+  toast('That is not a Someday code.');
 }
 let scanStream,scanRaf;
 function stopScan(){cancelAnimationFrame(scanRaf);scanStream?.getTracks().forEach(t=>t.stop());scanStream=null}
@@ -611,7 +615,7 @@ async function meter(){
 
 function renderTop(){
   const dot=`<span class="dotc ${T.mqttOk?'on':''}" role="img" aria-label="${T.mqttOk?'Connected':'Offline'}" title="${T.mqttOk?'Connected':'Offline'}"></span>`;
-  if(tab==='home'){$('#top').innerHTML=`<div class="top3"><span></span><span class="logo">Someday.</span><span class="r">${dot}</span></div>`;return}
+  if(tab==='home'){$('#top').innerHTML=`<div class="top3"><span></span><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 16 848 184" role="img" aria-label="Someday."><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M77 56C65 34 19 36 19 62C19 88 81 84 81 110C81 141 29 143 19 118M122 99a37 37 0 1 0 74 0a37 37 0 1 0-74 0M237 136V62M237 87C237 54 286 54 286 87V136M286 87C286 54 335 54 335 87V136M450 100C450 78 434 62 413 62C392 62 376 78 376 99C376 120 392 136 413 136C426 136 436 132 444 125M491 99a37 37 0 1 0 74 0a37 37 0 1 0-74 0M565 36V136M606 99a37 37 0 1 0 74 0a37 37 0 1 0-74 0M680 62V136M721 62V92C721 126 787 126 787 92M787 62V140C787 176 749 182 729 168" stroke-width="34"/><path d="M376 101H450" stroke-width="20"/></g><circle cx="828" cy="135" r="18" fill="currentColor"/></svg></span><span class="r">${dot}</span></div>`;return}
   const t={friends:'<span class="h">Friends</span>',list:'<span class="h">My list</span>',me:`<span class="h">${esc(me.name)}</span>`}[tab];
   const r={friends:`<button class="ib" data-act="scan" aria-label="Scan a code">${ic('scan')}</button>`,list:'',
     me:`<button class="ib" data-act="settings" aria-label="Settings">${ic('sliders')}</button>`}[tab];
@@ -755,6 +759,24 @@ function inviteSheet(){
   <input id="codeIn" type="text" placeholder="Friend's code or link" autocomplete="off"><button class="ghost wide" data-act="addcode">Add friend</button></div>`);
   shareCode(myLink());
 }
+/* ---------- tutorial ---------- */
+const TOUR=[
+ ['Welcome to Someday','This is your bucket list, shared with friends. Home shows posts one at a time: swipe or use the arrows to move between them.'],
+ ['Add something','Tap <b>New item</b> and give it a title. You can also add a note, a date, a place and photos.'],
+ ['Tick it off','Open <b>List</b> and tap the circle when you have done something. <b>Me</b> shows your Completed, Bucket List and Friends counts.'],
+ ['Add a friend','In <b>Friends</b>, share your QR code, link or 5-character code, or enter theirs. The 5-character code only works while your Add friends screen is open.'],
+ ['Accept the request','Adding someone sends them a request once you are both online. They tap <b>Accept</b> in Friends, and your lists are shared with each other.'],
+ ['How syncing works','Lists travel between your devices while the app is open. <b>If a friend does not see a change, you both need to have Someday open and online.</b> The dot at the top of Home shows your connection.'],
+ ['Offline and photos','The last copy of a friend\'s list is saved on your device, for one month unless you change it in Settings. Photos come separately: tap <b>Load photo</b> while your friend is online, or turn on automatic loading.'],
+ ['Cheers','Tap the heart on a friend\'s post to cheer them on.'],
+ ['Keep it safe','There is no signup: your account lives on this device. In <b>Settings</b> you can link another device, back up or restore. Linking copies your account and list across. You can replay this tour there too.']
+];
+function tour(i=0){
+  const [h,p]=TOUR[i],last=i===TOUR.length-1;
+  modal(`<div class="sh c"><h3>${h}</h3><p class="mut" style="min-height:105px;line-height:1.6">${p}</p><p class="mut sm">${i+1} of ${TOUR.length}</p><div class="btns" style="justify-content:center">${i?'<button class="ghost" id="tBack">Back</button>':'<button class="ghost" id="tSkip">Skip</button>'}<button class="pri" id="tNext">${last?'Done':'Next'}</button></div></div>`);
+  $('#tNext').onclick=()=>last?dlg.close():tour(i+1);
+  if(i)$('#tBack').onclick=()=>tour(i-1);else $('#tSkip').onclick=()=>dlg.close();
+}
 function settingsSheet(){
   const th=store.get('theme','auto');
   modal(`<div class="sh"><h3>Settings</h3><div class="sec">APPEARANCE</div>
@@ -762,6 +784,7 @@ function settingsSheet(){
   <div class="row2"><span>Load photos automatically<span class="mut sm">Uses mobile data when not on Wi-Fi</span></span><label class="sw"><input type="checkbox" data-act="autoph" ${autoph?'checked':''}><i></i></label></div>
   <div class="row2"><span>Forget saved friend lists after</span><select id="expiry" aria-label="Expiry"><option value="7">1 week</option><option value="30">1 month</option><option value="90">3 months</option><option value="0">Never</option></select></div>
   <p id="meter" class="mut sm"></p>
+  <button class="ghost wide" data-act="tour">Replay tutorial</button>
   <div class="btns"><button class="ghost" data-act="link">Link another device</button><button class="ghost" data-act="export">Back up</button><label class="ghost">Restore<input type="file" id="imp" accept="application/json" hidden></label></div>
   <p class="mut sm">A backup contains your account key, so keep it private. To install: in Safari tap Share, then Add to Home Screen.</p>
   <pre class="log">${esc(logs.slice(0,6).join('\n'))}</pre></div>`);
@@ -980,9 +1003,10 @@ document.addEventListener('click',async e=>{
   else if(act==='alldone')allSheet();
   else if(act==='invite')inviteSheet();
   else if(act==='settings')settingsSheet();
+  else if(act==='tour')tour();
   else if(act==='theme'){store.set('theme',id);applyTheme();settingsSheet()}
   else if(act==='copy'){try{await navigator.clipboard.writeText(myLink());toast('Link copied')}catch(x){toast('Copy failed')}}
-  else if(act==='share'){if(navigator.share)navigator.share({title:'Add me on Someday.',url:myLink()}).catch(()=>{});else{try{await navigator.clipboard.writeText(myLink());toast('Link copied')}catch(x){}}}
+  else if(act==='share'){if(navigator.share)navigator.share({title:'Add me on Someday',url:myLink()}).catch(()=>{});else{try{await navigator.clipboard.writeText(myLink());toast('Link copied')}catch(x){}}}
   else if(act==='scan')scan();
   else if(act==='link')startLink();
   else if(act==='addcode'){const v=$('#codeIn').value;if(v){dlg.close();handleCode(v)}}
@@ -1063,7 +1087,7 @@ async function boot(){
   };
   if(me.name)return go();
   $('#setup').hidden=false;document.querySelectorAll('[data-avp]').forEach(el=>el.innerHTML=av('me','?',null,+el.dataset.avp));
-  $('#nameGo').onclick=()=>{const n=$('#nameIn').value.trim();if(!n)return;me.name=n;store.set('name',n);if(tmpAv){prof.av=tmpAv;store.set('prof',prof);tmpAv=null}go()};
+  $('#nameGo').onclick=()=>{const n=$('#nameIn').value.trim();if(!n)return;me.name=n;store.set('name',n);if(tmpAv){prof.av=tmpAv;store.set('prof',prof);tmpAv=null}go();tour()};
 }
 boot();
 
