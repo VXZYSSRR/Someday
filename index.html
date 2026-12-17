@@ -229,7 +229,7 @@ html:not(.desk) #mdlg .mp::before{content:"";flex:none;width:36px;height:4px;bor
   <label class="avpick"><span data-avp="96"></span><span>Add a profile photo</span><input type="file" id="setFile" accept="image/*" hidden></label>
   <input id="nameIn" type="text" maxlength="24" placeholder="Your name" aria-label="Your name" autocomplete="off">
   <button class="pri" id="nameGo">Get started</button>
-  <div class="btns" style="justify-content:center;margin:0"><button class="ghost" data-act="scan">I already have an account: scan a code</button><label class="ghost">Restore a backup<input type="file" id="imp2" accept="application/json" hidden></label></div>
+  <div class="btns" style="justify-content:center;margin:0"><button class="ghost" data-act="scan">I already have an account</button><label class="ghost">Restore a backup<input type="file" id="imp2" accept="application/json" hidden></label></div>
 </div>
 <div id="linkIn" class="screen" hidden>
   <div class="logo big">Someday.</div>
@@ -488,10 +488,12 @@ function handleCode(t){
 let scanStream,scanRaf;
 function stopScan(){cancelAnimationFrame(scanRaf);scanStream?.getTracks().forEach(t=>t.stop());scanStream=null}
 async function scan(){
-  if(typeof jsQR==='undefined')return toast('The scanner did not load. Paste the link instead.');
-  modal('<h2>Scan a code</h2><video id="vid" playsinline muted style="width:100%;border-radius:8px"></video><p class="mut" id="scst">Point the camera at the QR code, or type the code.</p><input id="scanIn" type="text" placeholder="5-character code or link" autocomplete="off"><button class="pri wide" id="scanGo">Continue</button>');
-  $('#scanGo').onclick=()=>{const v=$('#scanIn').value.trim();if(!v)return;stopScan();dlg.close();handleCode(v)};
-  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch(e){$('#scst').textContent='Camera not available. Type the code or paste the link.';return}
+  modal('<div class="sh"><h3>Link your account</h3><p class="mut">Enter the 5-character code or paste the link from your other device.</p><input id="scanIn" type="text" placeholder="Code or link" autocomplete="off" autocapitalize="off"><button class="pri wide" id="scanGo">Continue</button><p class="mut" id="scst" style="text-align:center">Or point the camera at the QR code.</p><video id="vid" playsinline muted style="width:100%;max-height:34dvh;object-fit:cover;border-radius:14px"></video></div>');
+  const go=()=>{const v=$('#scanIn').value.trim();if(!v)return;stopScan();dlg.close();handleCode(v)};
+  $('#scanGo').onclick=go;$('#scanIn').onkeydown=e=>{if(e.key==='Enter')go()};
+  if($('#setup').hidden){$('.sh h3').textContent='Add with a code';$('.sh p').textContent='Enter a 5-character code or paste a link.';}
+  if(typeof jsQR==='undefined'){$('#vid').hidden=true;$('#scst').textContent='Scanner unavailable. Use the code or link.';return}
+  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch(e){$('#vid').hidden=true;$('#scst').textContent='Camera not available. Use the code or link.';return}
   const v=$('#vid');v.srcObject=scanStream;await v.play();
   const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
   const tick=()=>{
