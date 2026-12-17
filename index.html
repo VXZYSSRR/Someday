@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>Someday.</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22%23000%22/%3E%3Cpath%20d%3D%22M98%2060C88%2042%2040%2042%2040%2066C40%2090%20102%2086%20102%20114C102%20140%2050%20140%2040%20120%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2238%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%22143%22%20cy%3D%22134%22%20r%3D%2219%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script>if(!/Mobi|iPhone|iPod|Windows Phone/i.test(navigator.userAgent))document.documentElement.classList.add('desk')</script>
 <style>
@@ -993,7 +994,8 @@ async function migrate(old){
 function appIcon(){                                  // home screen icon, drawn at runtime
   const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
   x.fillStyle='#000';x.fillRect(0,0,180,180);
-  x.strokeStyle='#fff';x.lineWidth=14;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(52,94);x.lineTo(80,122);x.lineTo(130,62);x.stroke();
+  const p=new Path2D('M98 60C88 42 40 42 40 66C40 90 102 86 102 114C102 140 50 140 40 120');x.lineCap=x.lineJoin='round';
+  for(const [w,col,r] of [[38,'#fff',19]]){x.lineWidth=w;x.strokeStyle=x.fillStyle=col;x.stroke(p);x.beginPath();x.arc(143,134,r,0,7);x.fill();}
   const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.append(l);
 }
 async function boot(){
